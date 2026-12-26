@@ -9,11 +9,13 @@ const { DatabaseSync } = require('node:sqlite');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const dataDir = process.env.DATA_DIR || path.join(__dirname, 'data');
+fs.mkdirSync(dataDir, { recursive: true });
 const JWT_SECRET = process.env.JWT_SECRET || 'wangkaphor-local-development-secret';
 const uploadsDir = path.join(__dirname, 'uploads');
 fs.mkdirSync(uploadsDir, { recursive: true });
 
-const db = new DatabaseSync(path.join(__dirname, 'data', 'school.db'));
+const db = new DatabaseSync(path.join(dataDir, 'school.db'));
 db.exec(`
   PRAGMA journal_mode = WAL;
   CREATE TABLE IF NOT EXISTS users (
